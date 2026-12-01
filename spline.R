@@ -18,9 +18,14 @@ age <- data$Age
 
 
 #define the two models, one with the interaction term and one without the interaction term
+model_noELE <- lmer(amy_vol ~ bs(Age,knots = c(40, 50, 60, 70)) + tcv + sex + (1 | Subject_ID) + (1 | scanner), data = data)
 model_spline <- lmer(amy_vol ~ bs(Age,knots = c(40, 50, 60, 70)) + ELE + tcv + sex + (1 | Subject_ID) + (1 | scanner), data = data)
 model_ELS <- lmer(amy_vol ~ bs(Age,knots = c(40, 50, 60, 70)) * ELE + tcv + sex + (1 | Subject_ID) +(1 | scanner), data = data)
 summary(model_ELS)
+
+#test to see if ELE contributes to the model at all (so this is not to do with the trajectory, it is just asks does ELE alter amygdala volume overall?
+anova(model_noELE, model_spline)
+
 #test to see if the interaction significantly improves the models predictions
 anova(model_spline, model_ELS)
 
