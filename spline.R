@@ -14,6 +14,7 @@ data$scanner <- as.factor(data$MRI_scanner)
 data$sex <- as.factor(data$sex)
 data$tcv <- data$TIV_mL
 data$Age <- as.numeric(data$Age)
+age <- data$Age
 
 
 #define the two models, one with the interaction term and one without the interaction term
@@ -38,6 +39,16 @@ plot_data$ELS <- factor(plot_data$group,levels = unique(plot_data$group),labels 
 ggplot(plot_data, aes(x = x, y = predicted,colour = ELS)) +
   geom_line(linewidth = 1.2) +
   labs(x = "Age", y = "Amygdala GM volume", colour = "ELS") +
+  scale_colour_manual(values = c(
+    "No ELS" = "#0072B2",
+    "Average ELS" = "#009E73",
+    "High ELS" = "#000000")) +
+  theme_classic()
+
+
+ggplot() + geom_point(data=data, aes(x= age, y = amy_vol), alpha=0.35, size =1.8) +
+  geom_line(data=plot_data, aes(x=x, y= predicted, colour = ELS), linewidth = 1.2) +
+  labs(x = "Age", y = "Both Amygdala GM volume", colour = "ELS") +
   scale_colour_manual(values = c(
     "No ELS" = "#0072B2",
     "Average ELS" = "#009E73",
